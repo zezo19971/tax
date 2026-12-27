@@ -3,22 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>استمارة ضريبة - إلكترونية</title>
+<title>الاستمارة ض.د/14 أ - إلكترونية</title>
 <style>
   @page {
     size: A4;
-    margin: 8mm 10mm;
+    margin: 6mm 8mm;
   }
 
   * { box-sizing: border-box; }
 
   body {
-    font-family: "Times New Roman", "Traditional Arabic", Tahoma, Arial, sans-serif;
+    font-family: "Traditional Arabic", "Times New Roman", Tahoma, Arial, sans-serif;
     font-size: 12px;
     color: #000;
     background: #e9ecef;
     margin: 0;
-    padding: 16px;
+    padding: 14px;
   }
 
   .page {
@@ -26,7 +26,7 @@
     min-height: 297mm;
     margin: 0 auto;
     background: #fff;
-    padding: 8mm 10mm;
+    padding: 7mm 9mm;
     box-shadow: 0 2px 12px rgba(0,0,0,.15);
   }
 
@@ -40,8 +40,8 @@
     flex-wrap: wrap;
   }
   .toolbar button {
-    font-size: 15px;
-    padding: 8px 22px;
+    font-size: 14px;
+    padding: 8px 20px;
     cursor: pointer;
     border: none;
     border-radius: 6px;
@@ -50,139 +50,185 @@
   }
   .btn-print { background: #1a73e8; color: #fff; }
   .btn-print:hover { background: #1558b0; }
-  .btn-clear { background: #dc3545; color: #fff; }
-  .btn-clear:hover { background: #b02a37; }
   .btn-save  { background: #198754; color: #fff; }
   .btn-save:hover  { background: #146c43; }
+  .btn-clear { background: #dc3545; color: #fff; }
+  .btn-clear:hover { background: #b02a37; }
 
   /* ===== الترويسة ===== */
-  .header-row {
+  .top-meta {
     display: flex;
     justify-content: space-between;
+    align-items: flex-start;
     font-size: 11px;
     margin-bottom: 4px;
   }
-  .header-row div { line-height: 1.7; }
-
-  h1.title {
-    text-align: center;
-    font-size: 16px;
-    margin: 6px 0 2px;
-    font-weight: bold;
+  .meta-box {
+    border: 1px solid #333;
+    padding: 4px 8px;
+    min-width: 150px;
+    line-height: 1.7;
   }
-  .subtitle {
+  .org-box {
+    text-align: right;
+    line-height: 1.55;
+    font-weight: 600;
+  }
+
+  .form-title {
+    text-align: center;
+    font-size: 15px;
+    font-weight: bold;
+    margin: 4px 0 2px;
+  }
+  .form-subtitle {
     text-align: center;
     font-size: 12px;
     margin-bottom: 8px;
   }
 
-  /* ===== الصفوف ===== */
+  /* ===== الصفوف والحقول ===== */
   .row {
     display: flex;
     align-items: center;
-    margin: 3px 0;
-    gap: 6px;
     flex-wrap: wrap;
+    gap: 6px 10px;
+    margin: 3px 0;
+    line-height: 1.65;
   }
   .row label {
-    white-space: nowrap;
     font-size: 11.5px;
     font-weight: 600;
+    white-space: nowrap;
+  }
+  .inline-choice {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11.5px;
+    margin-inline-end: 6px;
+  }
+  .inline-choice input[type="radio"],
+  .inline-choice input[type="checkbox"] {
+    margin: 0;
+    cursor: pointer;
   }
 
   input[type="text"],
   input[type="number"],
-  input[type="date"] {
+  input[type="date"],
+  input[type="email"],
+  input[type="tel"],
+  select {
     border: none;
     border-bottom: 1px dotted #000;
     font-family: inherit;
     font-size: 11.5px;
-    padding: 1px 3px;
-    min-width: 55px;
+    padding: 1px 4px;
     background: transparent;
     outline: none;
+    color: #000;
   }
-  input:focus {
+  input:focus, select:focus {
     background: #fffbe6;
   }
-  input.small   { flex: 0 0 65px;  min-width: 65px; }
-  input.medium  { flex: 0 0 120px; }
-  input.large   { flex: 1; }
+  .w-xs  { width: 65px; }
+  .w-sm  { width: 95px; }
+  .w-md  { width: 135px; }
+  .w-lg  { width: 190px; }
+  .flex-1 { flex: 1; min-width: 120px; }
 
-  /* ===== الجدول ===== */
-  table.items {
+  .section-note {
+    font-size: 11px;
+    font-weight: 700;
+    margin: 6px 0 3px;
+  }
+  .rules-list {
+    margin: 2px 0 6px;
+    padding-right: 18px;
+    font-size: 10.5px;
+    line-height: 1.55;
+  }
+  .rules-list li {
+    margin-bottom: 2px;
+  }
+
+  /* ===== التواقيع ===== */
+  .sig-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 24px;
+    margin: 7px 0;
+    font-size: 11.5px;
+  }
+  .sig-cell {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* ===== جدول الأولاد ===== */
+  table.children-table {
     width: 100%;
     border-collapse: collapse;
-    margin: 6px 0;
-    font-size: 11px;
+    margin: 5px 0 4px;
+    font-size: 10.8px;
   }
-  table.items th,
-  table.items td {
+  table.children-table th,
+  table.children-table td {
     border: 1px solid #000;
-    padding: 2px;
+    padding: 2px 3px;
     text-align: center;
-    height: 20px;
+    height: 22px;
   }
-  table.items th {
-    font-weight: bold;
-    background: #f0f0f0;
+  table.children-table th {
+    background: #f2f2f2;
+    font-weight: 700;
   }
-  table.items td input {
+  table.children-table td input,
+  table.children-table td select {
     width: 100%;
     border: none;
     text-align: center;
-    font-family: inherit;
-    font-size: 11px;
-    outline: none;
-    background: transparent;
-  }
-  table.items td input:focus {
-    background: #fffbe6;
+    font-size: 10.8px;
+    padding: 0;
   }
 
-  /* ===== منطقة نص ===== */
-  textarea {
-    width: 100%;
-    border: 1px solid #000;
-    font-family: inherit;
+  .hint-small {
+    font-size: 10px;
+    color: #333;
+    margin: 2px 0 5px;
+  }
+
+  .declaration {
     font-size: 11.5px;
-    padding: 4px;
-    resize: none;
-    min-height: 45px;
-  }
-  textarea:focus { background: #fffbe6; }
-
-  .section-title {
-    font-weight: bold;
-    font-size: 12px;
-    margin: 7px 0 3px;
-    text-decoration: underline;
+    font-weight: 600;
+    margin: 6px 0;
+    line-height: 1.6;
   }
 
-  .paragraph {
-    font-size: 11px;
-    line-height: 1.65;
-    text-align: justify;
-    margin: 4px 0;
-  }
-
-  .signature-row {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 12px;
-    font-size: 11px;
-  }
-  .signature-row div {
-    border-top: 1px dotted #000;
-    padding-top: 2px;
-    width: 30%;
-    text-align: center;
-  }
-
-  .total-row {
+  .footer-notes {
+    border-top: 1px solid #000;
     margin-top: 6px;
-    font-size: 12px;
-    font-weight: bold;
+    padding-top: 4px;
+    font-size: 10.2px;
+    line-height: 1.5;
+  }
+  .footer-notes ol,
+  .footer-notes ul {
+    margin: 2px 0;
+    padding-right: 18px;
+  }
+
+  .verify-badge {
+    font-size: 10px;
+    color: #664d03;
+    background: #fff3cd;
+    border: 1px solid #ffecb5;
+    padding: 1px 5px;
+    border-radius: 3px;
+    display: inline-block;
   }
 
   /* ===== الطباعة ===== */
@@ -190,9 +236,9 @@
     body {
       background: #fff;
       padding: 0;
-      font-size: 11px;
+      font-size: 10.8px;
     }
-    .toolbar { display: none !important; }
+    .toolbar, .verify-badge { display: none !important; }
     .page {
       width: 100%;
       min-height: auto;
@@ -200,13 +246,12 @@
       padding: 0;
       box-shadow: none;
     }
-    input, textarea {
+    input, select {
       background: transparent !important;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
-    input:focus, textarea:focus { background: transparent !important; }
-    table.items th { background: #e0e0e0 !important; }
+    table.children-table th { background: #e6e6e6 !important; }
   }
 </style>
 </head>
@@ -221,225 +266,291 @@
 <div class="page" id="form">
 
   <!-- ===== الترويسة ===== -->
-  <div class="header-row">
-    <div>
-      رقم الإضبارة: <input type="text" id="f_dossier" style="width:80px"><br>
-      رقم الطلب: <input type="text" id="f_reqno" style="width:80px"><br>
-      اسم المكلف: <input type="text" id="f_name" style="width:110px">
+  <div class="top-meta">
+    <div class="meta-box">
+      رقم الاستمارة: <input type="text" class="w-xs" id="f_form_no"><br>
+      السنة المالية: <input type="text" class="w-xs" id="f_fiscal_year"><br>
+      الصفحة: <input type="text" class="w-xs" id="f_page">
     </div>
-    <div style="text-align:left">
-      الجمهورية العراقية<br>
+    <div class="org-box">
       وزارة المالية<br>
-      الهيئة العامة للكمارك
+      الهيئة العامة للضرائب<br>
+      قسم الاستقطاع المباشر
     </div>
   </div>
 
-  <h1 class="title">استمارة ضريبة</h1>
-  <div class="subtitle">طلب استيفاء ضريبة</div>
+  <div class="form-title">الاستمارة (ض.د/14 أ)</div>
+  <div class="form-subtitle">خاصة بالمنتسبين الخاضعين للضريبة بطريقة الاستقطاع المباشر</div>
 
-  <!-- ===== القسم الأول ===== -->
+  <!-- ===== البيانات الشخصية والوظيفية ===== -->
   <div class="row">
-    <label>إلى / مديرية كمارك:</label>
-    <input class="large" type="text" id="f_dir">
-    <label>المحافظة:</label>
-    <input class="medium" type="text" id="f_gov">
-  </div>
-
-  <div class="row">
-    <label>اسم مقدم الطلب (المكلف):</label>
-    <input class="large" type="text" id="f_applicant">
-    <label>رقم الهاتف:</label>
-    <input class="medium" type="text" id="f_phone">
+    <label>اسم المنتسب الكامل:</label>
+    <input type="text" class="flex-1" id="f_full_name">
+    <label>تاريخ الميلاد:</label>
+    <input type="date" class="w-md" id="f_birth_date">
+    <label>الجنسية:</label>
+    <input type="text" class="w-sm" id="f_nationality">
   </div>
 
   <div class="row">
-    <label>عنوان المكلف:</label>
-    <input class="large" type="text" id="f_address">
+    <label>رقم هوية الأحوال المدنية للمنتسب:</label>
+    <input type="text" class="w-lg" id="f_national_id">
+    <label>مقيم في العراق:</label>
+    <span class="inline-choice"><input type="radio" name="resident_iq" value="نعم" id="res_yes"> نعم</span>
+    <span class="inline-choice"><input type="radio" name="resident_iq" value="كلا" id="res_no"> كلا</span>
   </div>
 
   <div class="row">
-    <label>نوع البضاعة / الوصف:</label>
-    <input class="large" type="text" id="f_goods">
-    <label>الوزن / الكمية:</label>
-    <input class="small" type="text" id="f_qty">
+    <label>عنوان السكن — المحافظة:</label>
+    <input type="text" class="w-sm" id="f_gov">
+    <label>المدينة:</label>
+    <input type="text" class="w-sm" id="f_city">
+    <label>المحلة:</label>
+    <input type="text" class="w-xs" id="f_mahalla">
+    <label>الشارع:</label>
+    <input type="text" class="w-xs" id="f_street">
+    <label>رقم الدار:</label>
+    <input type="text" class="w-xs" id="f_house">
   </div>
 
   <div class="row">
-    <label>القيمة الكمركية:</label>
-    <input class="medium" type="number" id="f_value" step="0.01">
-    <label>الضريبة المستوفاة:</label>
-    <input class="medium" type="number" id="f_tax" step="0.01">
+    <label>الجنس:</label>
+    <span class="inline-choice"><input type="radio" name="gender" value="ذكر" id="g_male"> ذكر</span>
+    <span class="inline-choice"><input type="radio" name="gender" value="أنثى" id="g_female"> أنثى</span>
+    <label>الهاتف:</label>
+    <input type="tel" class="w-md" id="f_phone">
+    <label>البريد الإلكتروني:</label>
+    <input type="email" class="flex-1" id="f_email">
   </div>
 
   <div class="row">
-    <label>رقم البيان / الشهادة:</label>
-    <input class="medium" type="text" id="f_decl">
-    <label>تاريخها:</label>
-    <input class="medium" type="date" id="f_decldate">
+    <label>2- العنوان الوظيفي:</label>
+    <input type="text" class="w-lg" id="f_job_title">
+    <label>اليوم الأول لبدء العمل:</label>
+    <input type="date" class="w-md" id="f_start_date">
   </div>
 
   <div class="row">
-    <label>رقم المعاملة:</label>
-    <input class="medium" type="text" id="f_txn">
-    <label>تاريخها:</label>
-    <input class="medium" type="date" id="f_txndate">
+    <label>اسم صاحب العمل:</label>
+    <input type="text" class="flex-1" id="f_employer_name">
+    <label>الرقم التعريفي لصاحب العمل:</label>
+    <input type="text" class="w-md" id="f_employer_id">
+    <label>هل هو صاحب العمل الرئيسي:</label>
+    <span class="inline-choice"><input type="radio" name="main_employer" value="نعم" id="emp_yes"> نعم</span>
+    <span class="inline-choice"><input type="radio" name="main_employer" value="كلا" id="emp_no"> كلا</span>
   </div>
 
-  <!-- ===== القسم الثاني ===== -->
-  <div class="section-title">بيانات البضاعة / المستندات</div>
-  <div class="paragraph">
-    أقر أنا الموقع أدناه بأن جميع البيانات الواردة في هذه الاستمارة صحيحة ودقيقة،
-    وأتحمل المسؤولية القانونية الكاملة عن أي معلومة غير صحيحة، وأوافق على
-    استيفاء الضرائب والرسوم الكمركية المقررة وفقاً للقوانين والأنظمة النافذة.
+  <!-- ===== الحالة الاجتماعية والزوج/الزوجة ===== -->
+  <div class="row">
+    <label>إذا كان المنتسب هو الزوجة: هل زوجك عاجز عن العمل وليس له دخل خاضع للضريبة:</label>
+    <span class="inline-choice"><input type="radio" name="husband_disabled" value="نعم" id="hd_yes"> نعم</span>
+    <span class="inline-choice"><input type="radio" name="husband_disabled" value="كلا" id="hd_no"> كلا</span>
   </div>
 
-  <!-- ===== الجدول ===== -->
-  <table class="items">
+  <div class="row">
+    <label>3- الحالة الاجتماعية:</label>
+    <span class="inline-choice"><input type="radio" name="marital_status" value="أعزب" id="ms_single"> أعزب</span>
+    <span class="inline-choice"><input type="radio" name="marital_status" value="متزوج" id="ms_married"> متزوج</span>
+    <span class="inline-choice"><input type="radio" name="marital_status" value="أرمل" id="ms_widowed"> أرمل</span>
+    <span class="inline-choice"><input type="radio" name="marital_status" value="مطلق" id="ms_divorced"> مطلق</span>
+  </div>
+
+  <div class="row">
+    <label>أ- إذا كان متزوجاً: تاريخ الزواج:</label>
+    <input type="date" class="w-md" id="f_marriage_date">
+    <label>اسم الزوجة (الزوج):</label>
+    <input type="text" class="flex-1" id="f_spouse_name">
+  </div>
+
+  <div class="row">
+    <label>ب- إذا كان مطلقاً: تاريخ الطلاق:</label>
+    <input type="date" class="w-md" id="f_divorce_date">
+    <label>رقم هوية الأحوال المدنية للزوجة (الزوج):</label>
+    <input type="text" class="flex-1" id="f_spouse_id">
+  </div>
+
+  <div class="row">
+    <label>ج- إذا كان أرملاً: تاريخ وفاة الزوجة (الزوج):</label>
+    <input type="date" class="w-md" id="f_spouse_death_date">
+  </div>
+
+  <div class="row">
+    <label>د- هل الزوجة ربة بيت وليس لها دخل:</label>
+    <span class="inline-choice"><input type="radio" name="wife_homemaker" value="نعم" id="wh_yes"> نعم</span>
+    <span class="inline-choice"><input type="radio" name="wife_homemaker" value="كلا" id="wh_no"> كلا</span>
+    <span class="hint-small">(إذا كان الجواب نعم انتقل إلى الفقرة (4))</span>
+  </div>
+
+  <div class="row">
+    <label>هـ- هل الزوجة (الزوج) منتسباً:</label>
+    <span class="inline-choice"><input type="radio" name="spouse_employee" value="نعم" id="se_yes"> نعم</span>
+    <span class="inline-choice"><input type="radio" name="spouse_employee" value="كلا" id="se_no"> كلا</span>
+  </div>
+
+  <div class="row">
+    <label>و- هل تطلب أنت وزوجتك (زوجك) دمج المدخولات:</label>
+    <span class="inline-choice"><input type="radio" name="merge_income" value="نعم" id="mi_yes"> نعم</span>
+    <span class="inline-choice"><input type="radio" name="merge_income" value="كلا" id="mi_no"> كلا</span>
+    <span class="hint-small">(إذا كان الجواب نعم يوقع الزوجان)</span>
+  </div>
+
+  <div class="sig-grid">
+    <div class="sig-cell">
+      <label>توقيع الزوج:</label>
+      <input type="text" class="w-md" id="f_husband_sig">
+      <label>التاريخ:</label>
+      <input type="date" class="w-sm" id="f_husband_sig_date">
+    </div>
+    <div class="sig-cell">
+      <label>توقيع الزوجة:</label>
+      <input type="text" class="w-md" id="f_wife_sig">
+      <label>التاريخ:</label>
+      <input type="date" class="w-sm" id="f_wife_sig_date">
+    </div>
+  </div>
+
+  <!-- ===== معلومات صاحب العمل الرئيسي ===== -->
+  <div class="section-note">معلومات عن صاحب عمل (الزوج) الرئيسي:</div>
+  <div class="row">
+    <label>اسم صاحب العمل:</label>
+    <input type="text" class="flex-1" id="f_main_employer_name">
+    <label>الرقم التعريفي لصاحب العمل:</label>
+    <input type="text" class="w-lg" id="f_main_employer_id">
+  </div>
+
+  <!-- ===== معلومات الأولاد ===== -->
+  <div class="section-note">4- معلومات حول الأولاد يحق للمنتسب طلب السماح القانوني عنهم:</div>
+  <ol class="rules-list">
+    <li><strong>الأولاد المستحقون: أ)</strong> بنات غير متزوجات دون سن 18 عاماً.</li>
+    <li><strong>ب)</strong> البنات غير المتزوجات في سن 18 عاماً فما فوق من ذوات الدخول السنوية أقل من 200,000 دينار.</li>
+    <li><strong>ج)</strong> الأبناء بين سن 18–25 (دخل) عاماً من ذوي الدخول السنوية دون 200,000 دينار والمستمرين على الدراسة في المرحلة الإعدادية أو الجامعة أو الدراسات العليا.</li>
+    <li><strong>هـ)</strong> الأبناء القادرون على الكسب بسبب الإعاقة العقلية أو الجسدية.</li>
+  </ol>
+
+  <table class="children-table">
     <thead>
       <tr>
         <th style="width:5%">ت</th>
-        <th style="width:22%">نوع البضاعة</th>
-        <th style="width:10%">العدد</th>
-        <th style="width:13%">القيمة</th>
-        <th style="width:12%">نسبة الضريبة</th>
-        <th style="width:13%">مبلغ الضريبة</th>
-        <th style="width:13%">تاريخ الاستيفاء</th>
-        <th style="width:12%">ملاحظات</th>
+        <th style="width:27%">اسم الولد</th>
+        <th style="width:10%">الجنس</th>
+        <th style="width:20%">رقم هوية الأحوال المدنية</th>
+        <th style="width:14%">تاريخ الميلاد</th>
+        <th style="width:14%">الدخل السنوي المقدر</th>
+        <th style="width:10%">سبب الاستحقاق (أ، ب، ج، هـ)</th>
       </tr>
     </thead>
-    <tbody id="itemsBody">
-      <!-- سيتم توليد الصفوف بالجافاسكربت -->
-    </tbody>
+    <tbody id="childrenBody"></tbody>
   </table>
 
-  <!-- ===== الإجماليات ===== -->
-  <div class="row total-row">
-    <label>المجموع الكلي:</label>
-    <input class="medium" type="number" id="f_total" step="0.01" readonly>
-    <label>المبلغ المدفوع:</label>
-    <input class="medium" type="number" id="f_paid" step="0.01">
-    <label>المتبقي:</label>
-    <input class="medium" type="number" id="f_remain" step="0.01" readonly>
+  <div class="hint-small">* استخدم استمارة ثانية في حالة أكثر من 6 أولاد.</div>
+
+  <!-- ===== الإقرار وتوقيع الموظف ===== -->
+  <div class="declaration">
+    إني الموقع أدناه أقر أن البيانات المسجلة في هذه الاستمارة صحيحة ودقيقة بحسب معلوماتي وأتحمل المسؤولية القانونية خلاف ذلك.
   </div>
 
-  <!-- ===== الملاحظات ===== -->
-  <div class="section-title">ملاحظات</div>
-  <textarea id="f_notes"></textarea>
-
-  <!-- ===== القسم القانوني ===== -->
-  <div class="paragraph">
-    <strong>ملاحظة:</strong> تتحمل الجهة الطالبة مسؤولية صحة البيانات الواردة في هذه الاستمارة،
-    ويتم استيفاء الضريبة وفقاً لأحكام قانون الكمارك رقم (23) لسنة 1984 المعدل والقوانين النافذة.
+  <div class="row">
+    <label>توقيع الموظف:</label>
+    <input type="text" class="w-lg" id="f_employee_sig">
+    <label>التاريخ:</label>
+    <input type="date" class="w-md" id="f_employee_sig_date">
   </div>
 
-  <div class="paragraph">
-    أقر أنا الموقع أدناه بصحة جميع البيانات المثبتة أعلاه، وأتحمل كامل المسؤولية القانونية
-    عن أي خطأ أو تلاعب في البيانات، وقد تم إعلامي بالعقوبات القانونية المترتبة على ذلك.
-  </div>
-
-  <!-- ===== التواقيع ===== -->
-  <div class="signature-row">
-    <div>اسم وتوقيع مقدم الطلب</div>
-    <div>تأييد قسم / شعبة الكمارك</div>
-    <div>مصادقة المدير العام</div>
-  </div>
-
-  <div style="margin-top:8px; font-size:11px;">
-    التاريخ: ............ / ............ / ............
+  <!-- ===== الملاحظات والأحكام السفلى ===== -->
+  <div class="footer-notes">
+    <div><strong>ملاحظة:</strong></div>
+    <ol>
+      <li>يجب ملء الاستمارة بنسختين.</li>
+      <li>عند عدم ملء الجزء 3 أو 4 بالكامل يُمنح سماح الزوجة والأولاد.</li>
+      <li>عند حدوث تغيير في الوضع الاجتماعي خلال سنة يُبلّغ المحاسب بذلك.</li>
+    </ol>
+    <ol>
+      <li>إذا كنت تعمل لدى أكثر من صاحب عمل فإن صاحب العمل الرئيسي هو الذي تختاره لمنحك السماح القانوني وبقية التنزيلات لا يحق لصاحب العمل الآخر منحها ما عدا التوقيفات التقاعدية أو حصة الضمان الاجتماعي فتنزل لدى كل صاحب عمل.</li>
+      <li>إن دمج المدخولات يُسمح به فقط في حالة كون أحد الزوجين يملك دخلاً سنوياً أقل من 2,500,000 دينار، وأن يُقدّم طلب دمج قبل 31 كانون الثاني من السنة المعنية؛ وفي هذه الحالة يجب استقطاع الضريبة من راتب أحد الزوجين ذو الدخل الأعلى ولا يتم استقطاع أي ضريبة من راتب الزوج الآخر <span class="verify-badge">تحقق من السطر الأخير في النسخة الورقية</span>.</li>
+    </ol>
   </div>
 
 </div>
 
 <script>
-/* ===== توليد صفوف الجدول ===== */
-const ROWS = 5;
-const tbody = document.getElementById('itemsBody');
-for (let i = 1; i <= ROWS; i++) {
+const STORAGE_KEY = 'taxForm_zd14a_data';
+const CHILDREN_ROWS = 6;
+
+const tbody = document.getElementById('childrenBody');
+for (let i = 1; i <= CHILDREN_ROWS; i++) {
   const tr = document.createElement('tr');
   tr.innerHTML = `
     <td>${i}</td>
-    <td><input type="text"   id="g${i}_type"  class="g-type"></td>
-    <td><input type="number" id="g${i}_qty"   class="g-qty" step="any"></td>
-    <td><input type="number" id="g${i}_value" class="g-value" step="0.01"></td>
-    <td><input type="number" id="g${i}_rate"  class="g-rate" step="0.01"></td>
-    <td><input type="number" id="g${i}_tax"   class="g-tax" step="0.01"></td>
-    <td><input type="text"   id="g${i}_date"  class="g-date"></td>
-    <td><input type="text"   id="g${i}_note"  class="g-note"></td>
+    <td><input type="text" id="c${i}_name"></td>
+    <td>
+      <select id="c${i}_gender">
+        <option value=""></option>
+        <option value="ذكر">ذكر</option>
+        <option value="أنثى">أنثى</option>
+      </select>
+    </td>
+    <td><input type="text" id="c${i}_id"></td>
+    <td><input type="date" id="c${i}_birth"></td>
+    <td><input type="number" id="c${i}_income" step="1"></td>
+    <td>
+      <select id="c${i}_reason">
+        <option value=""></option>
+        <option value="أ">أ</option>
+        <option value="ب">ب</option>
+        <option value="ج">ج</option>
+        <option value="هـ">هـ</option>
+      </select>
+    </td>
   `;
   tbody.appendChild(tr);
 }
 
-/* ===== حساب الإجماليات تلقائياً ===== */
-function calcTotals() {
-  let total = 0;
-  document.querySelectorAll('.g-tax').forEach(inp => {
-    const v = parseFloat(inp.value);
-    if (!isNaN(v)) total += v;
+function collectFormData() {
+  const data = { fields: {}, radios: {} };
+  document.querySelectorAll('#form input[id], #form select[id], #form textarea[id]').forEach(el => {
+    if (el.type === 'radio') return;
+    data.fields[el.id] = el.value;
   });
-  document.getElementById('f_total').value = total.toFixed(2);
-
-  const paid = parseFloat(document.getElementById('f_paid').value) || 0;
-  const remain = total - paid;
-  document.getElementById('f_remain').value = remain.toFixed(2);
-}
-
-/* ===== حساب ضريبة الصف تلقائياً (قيمة × نسبة) ===== */
-function calcRowTax(rowIdx) {
-  const value = parseFloat(document.getElementById(`g${rowIdx}_value`).value) || 0;
-  const rate  = parseFloat(document.getElementById(`g${rowIdx}_rate`).value)  || 0;
-  if (value && rate) {
-    document.getElementById(`g${rowIdx}_tax`).value = ((value * rate) / 100).toFixed(2);
-  }
-  calcTotals();
-}
-
-/* ===== ربط الأحداث ===== */
-document.querySelectorAll('.g-value').forEach((inp, idx) => {
-  inp.addEventListener('input', () => calcRowTax(idx + 1));
-});
-document.querySelectorAll('.g-rate').forEach((inp, idx) => {
-  inp.addEventListener('input', () => calcRowTax(idx + 1));
-});
-document.querySelectorAll('.g-tax').forEach(inp => {
-  inp.addEventListener('input', calcTotals);
-});
-document.getElementById('f_paid').addEventListener('input', calcTotals);
-
-/* ===== حفظ البيانات في المتصفح ===== */
-function getAllInputs() {
-  return document.querySelectorAll('#form input, #form textarea');
+  document.querySelectorAll('#form input[type="radio"]:checked').forEach(r => {
+    data.radios[r.name] = r.value;
+  });
+  return data;
 }
 
 function saveData() {
-  const data = {};
-  getAllInputs().forEach(inp => {
-    if (inp.id) data[inp.id] = inp.value;
-  });
-  localStorage.setItem('taxFormData', JSON.stringify(data));
-  alert('✅ تم حفظ البيانات في المتصفح');
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(collectFormData()));
+  alert('✅ تم حفظ بيانات الاستمارة (ض.د/14 أ) في المتصفح');
 }
 
 function loadData() {
-  const raw = localStorage.getItem('taxFormData');
+  const raw = localStorage.getItem(STORAGE_KEY);
   if (!raw) return;
   try {
     const data = JSON.parse(raw);
-    Object.keys(data).forEach(id => {
-      const el = document.getElementById(id);
-      if (el) el.value = data[id];
-    });
-    calcTotals();
+    if (data.fields) {
+      Object.entries(data.fields).forEach(([id, val]) => {
+        const el = document.getElementById(id);
+        if (el) el.value = val;
+      });
+    }
+    if (data.radios) {
+      Object.entries(data.radios).forEach(([name, val]) => {
+        const target = document.querySelector(`#form input[type="radio"][name="${name}"][value="${val}"]`);
+        if (target) target.checked = true;
+      });
+    }
   } catch (e) {}
 }
 
 function clearForm() {
-  if (!confirm('هل أنت متأكد من مسح كل البيانات؟')) return;
-  getAllInputs().forEach(inp => inp.value = '');
-  localStorage.removeItem('taxFormData');
-  calcTotals();
+  if (!confirm('هل أنت متأكد من مسح جميع بيانات الاستمارة؟')) return;
+  document.querySelectorAll('#form input, #form select, #form textarea').forEach(el => {
+    if (el.type === 'radio' || el.type === 'checkbox') el.checked = false;
+    else el.value = '';
+  });
+  localStorage.removeItem(STORAGE_KEY);
 }
 
-/* ===== تشغيل عند تحميل الصفحة ===== */
 window.addEventListener('DOMContentLoaded', loadData);
 </script>
 
