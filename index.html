@@ -2,11 +2,12 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<title>استمارة ضريبة - نموذج للطباعة</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>استمارة ضريبة - إلكترونية</title>
 <style>
   @page {
     size: A4;
-    margin: 10mm 12mm;
+    margin: 8mm 10mm;
   }
 
   * { box-sizing: border-box; }
@@ -15,9 +16,9 @@
     font-family: "Times New Roman", "Traditional Arabic", Tahoma, Arial, sans-serif;
     font-size: 12px;
     color: #000;
-    background: #eee;
+    background: #e9ecef;
     margin: 0;
-    padding: 20px;
+    padding: 16px;
   }
 
   .page {
@@ -25,47 +26,57 @@
     min-height: 297mm;
     margin: 0 auto;
     background: #fff;
-    padding: 10mm 12mm;
-    box-shadow: 0 0 8px rgba(0,0,0,.2);
+    padding: 8mm 10mm;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
   }
 
-  /* شريط الأزرار - يختفي عند الطباعة */
+  /* ===== شريط الأزرار ===== */
   .toolbar {
     text-align: center;
-    margin-bottom: 15px;
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
   }
   .toolbar button {
-    font-size: 16px;
-    padding: 8px 24px;
+    font-size: 15px;
+    padding: 8px 22px;
     cursor: pointer;
-    background: #1a73e8;
-    color: #fff;
     border: none;
     border-radius: 6px;
+    font-family: inherit;
+    transition: background .2s;
   }
-  .toolbar button:hover { background: #1558b0; }
+  .btn-print { background: #1a73e8; color: #fff; }
+  .btn-print:hover { background: #1558b0; }
+  .btn-clear { background: #dc3545; color: #fff; }
+  .btn-clear:hover { background: #b02a37; }
+  .btn-save  { background: #198754; color: #fff; }
+  .btn-save:hover  { background: #146c43; }
 
-  /* ===== تنسيق الحقول ===== */
+  /* ===== الترويسة ===== */
   .header-row {
     display: flex;
     justify-content: space-between;
     font-size: 11px;
     margin-bottom: 4px;
   }
-  .header-row div { line-height: 1.6; }
+  .header-row div { line-height: 1.7; }
 
   h1.title {
     text-align: center;
     font-size: 16px;
-    margin: 8px 0 2px;
+    margin: 6px 0 2px;
     font-weight: bold;
   }
   .subtitle {
     text-align: center;
     font-size: 12px;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
   }
 
+  /* ===== الصفوف ===== */
   .row {
     display: flex;
     align-items: center;
@@ -73,7 +84,11 @@
     gap: 6px;
     flex-wrap: wrap;
   }
-  .row label { white-space: nowrap; font-size: 11.5px; }
+  .row label {
+    white-space: nowrap;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
 
   input[type="text"],
   input[type="number"],
@@ -83,28 +98,30 @@
     font-family: inherit;
     font-size: 11.5px;
     padding: 1px 3px;
-    min-width: 60px;
-    flex: 1;
+    min-width: 55px;
     background: transparent;
     outline: none;
   }
-  input.small { flex: 0 0 60px; min-width: 60px; }
-  input.medium { flex: 0 0 120px; }
-  input.large { flex: 1; }
+  input:focus {
+    background: #fffbe6;
+  }
+  input.small   { flex: 0 0 65px;  min-width: 65px; }
+  input.medium  { flex: 0 0 120px; }
+  input.large   { flex: 1; }
 
   /* ===== الجدول ===== */
   table.items {
     width: 100%;
     border-collapse: collapse;
-    margin: 8px 0;
+    margin: 6px 0;
     font-size: 11px;
   }
   table.items th,
   table.items td {
     border: 1px solid #000;
-    padding: 3px;
+    padding: 2px;
     text-align: center;
-    height: 22px;
+    height: 20px;
   }
   table.items th {
     font-weight: bold;
@@ -117,9 +134,13 @@
     font-family: inherit;
     font-size: 11px;
     outline: none;
+    background: transparent;
+  }
+  table.items td input:focus {
+    background: #fffbe6;
   }
 
-  /* خانات متعددة الأسطر */
+  /* ===== منطقة نص ===== */
   textarea {
     width: 100%;
     border: 1px solid #000;
@@ -129,25 +150,26 @@
     resize: none;
     min-height: 45px;
   }
+  textarea:focus { background: #fffbe6; }
 
   .section-title {
     font-weight: bold;
     font-size: 12px;
-    margin: 8px 0 3px;
+    margin: 7px 0 3px;
     text-decoration: underline;
   }
 
   .paragraph {
     font-size: 11px;
-    line-height: 1.7;
+    line-height: 1.65;
     text-align: justify;
-    margin: 5px 0;
+    margin: 4px 0;
   }
 
   .signature-row {
     display: flex;
     justify-content: space-between;
-    margin-top: 14px;
+    margin-top: 12px;
     font-size: 11px;
   }
   .signature-row div {
@@ -157,17 +179,19 @@
     text-align: center;
   }
 
-  .notes-area {
-    border: 1px solid #000;
-    min-height: 60px;
-    padding: 4px;
-    font-size: 11px;
-    margin-top: 5px;
+  .total-row {
+    margin-top: 6px;
+    font-size: 12px;
+    font-weight: bold;
   }
 
   /* ===== الطباعة ===== */
   @media print {
-    body { background: #fff; padding: 0; }
+    body {
+      background: #fff;
+      padding: 0;
+      font-size: 11px;
+    }
     .toolbar { display: none !important; }
     .page {
       width: 100%;
@@ -181,6 +205,7 @@
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
+    input:focus, textarea:focus { background: transparent !important; }
     table.items th { background: #e0e0e0 !important; }
   }
 </style>
@@ -188,17 +213,19 @@
 <body>
 
 <div class="toolbar">
-  <button onclick="window.print()">🖨️ طباعة الاستمارة</button>
+  <button class="btn-print" onclick="window.print()">🖨️ طباعة الاستمارة</button>
+  <button class="btn-save" onclick="saveData()">💾 حفظ البيانات</button>
+  <button class="btn-clear" onclick="clearForm()">🗑️ مسح الكل</button>
 </div>
 
-<div class="page">
+<div class="page" id="form">
 
   <!-- ===== الترويسة ===== -->
   <div class="header-row">
     <div>
-      رقم الإضبارة: ........................<br>
-      رقم الطلب: ........................<br>
-      اسم المكلف: ........................
+      رقم الإضبارة: <input type="text" id="f_dossier" style="width:80px"><br>
+      رقم الطلب: <input type="text" id="f_reqno" style="width:80px"><br>
+      اسم المكلف: <input type="text" id="f_name" style="width:110px">
     </div>
     <div style="text-align:left">
       الجمهورية العراقية<br>
@@ -212,48 +239,50 @@
 
   <!-- ===== القسم الأول ===== -->
   <div class="row">
-    <label>إلى / مديرية كمارك ........................</label>
-    <label>المحافظة: ........................</label>
+    <label>إلى / مديرية كمارك:</label>
+    <input class="large" type="text" id="f_dir">
+    <label>المحافظة:</label>
+    <input class="medium" type="text" id="f_gov">
   </div>
 
   <div class="row">
     <label>اسم مقدم الطلب (المكلف):</label>
-    <input class="large" type="text">
+    <input class="large" type="text" id="f_applicant">
     <label>رقم الهاتف:</label>
-    <input class="medium" type="text">
+    <input class="medium" type="text" id="f_phone">
   </div>
 
   <div class="row">
     <label>عنوان المكلف:</label>
-    <input class="large" type="text">
+    <input class="large" type="text" id="f_address">
   </div>
 
   <div class="row">
     <label>نوع البضاعة / الوصف:</label>
-    <input class="large" type="text">
+    <input class="large" type="text" id="f_goods">
     <label>الوزن / الكمية:</label>
-    <input class="small" type="text">
+    <input class="small" type="text" id="f_qty">
   </div>
 
   <div class="row">
     <label>القيمة الكمركية:</label>
-    <input class="medium" type="number">
+    <input class="medium" type="number" id="f_value" step="0.01">
     <label>الضريبة المستوفاة:</label>
-    <input class="medium" type="number">
+    <input class="medium" type="number" id="f_tax" step="0.01">
   </div>
 
   <div class="row">
     <label>رقم البيان / الشهادة:</label>
-    <input class="medium" type="text">
+    <input class="medium" type="text" id="f_decl">
     <label>تاريخها:</label>
-    <input class="medium" type="date">
+    <input class="medium" type="date" id="f_decldate">
   </div>
 
   <div class="row">
     <label>رقم المعاملة:</label>
-    <input class="medium" type="text">
+    <input class="medium" type="text" id="f_txn">
     <label>تاريخها:</label>
-    <input class="medium" type="date">
+    <input class="medium" type="date" id="f_txndate">
   </div>
 
   <!-- ===== القسم الثاني ===== -->
@@ -278,72 +307,24 @@
         <th style="width:12%">ملاحظات</th>
       </tr>
     </thead>
-    <tbody>
-      <tr>
-        <td>1</td>
-        <td><input type="text"></td>
-        <td><input type="text"></td>
-        <td><input type="text"></td>
-        <td><input type="text"></td>
-        <td><input type="text"></td>
-        <td><input type="text"></td>
-        <td><input type="text"></td>
-      </tr>
-      <tr>
-        <td>2</td>
-        <td><input type="text"></td>
-        <td><input type="text"></td>
-        <td><input type="text"></td>
-        <td><input type="text"></td>
-        <td><input type="text"></td>
-        <td><input type="text"></td>
-        <td><input type="text"></td>
-      </tr>
-      <tr>
-        <td>3</td>
-        <td><input type="text"></td>
-        <td><input type="text"></td>
-        <td><input type="text"></td>
-        <td><input type="text"></td>
-        <td><input type="text"></td>
-        <td><input type="text"></td>
-        <td><input type="text"></td>
-      </tr>
-      <tr>
-        <td>4</td>
-        <td><input type="text"></td>
-        <td><input type="text"></td>
-        <td><input type="text"></td>
-        <td><input type="text"></td>
-        <td><input type="text"></td>
-        <td><input type="text"></td>
-        <td><input type="text"></td>
-      </tr>
-      <tr>
-        <td>5</td>
-        <td><input type="text"></td>
-        <td><input type="text"></td>
-        <td><input type="text"></td>
-        <td><input type="text"></td>
-        <td><input type="text"></td>
-        <td><input type="text"></td>
-        <td><input type="text"></td>
-      </tr>
+    <tbody id="itemsBody">
+      <!-- سيتم توليد الصفوف بالجافاسكربت -->
     </tbody>
   </table>
 
-  <div class="row">
+  <!-- ===== الإجماليات ===== -->
+  <div class="row total-row">
     <label>المجموع الكلي:</label>
-    <input class="medium" type="number">
+    <input class="medium" type="number" id="f_total" step="0.01" readonly>
     <label>المبلغ المدفوع:</label>
-    <input class="medium" type="number">
+    <input class="medium" type="number" id="f_paid" step="0.01">
     <label>المتبقي:</label>
-    <input class="medium" type="number">
+    <input class="medium" type="number" id="f_remain" step="0.01" readonly>
   </div>
 
   <!-- ===== الملاحظات ===== -->
   <div class="section-title">ملاحظات</div>
-  <textarea></textarea>
+  <textarea id="f_notes"></textarea>
 
   <!-- ===== القسم القانوني ===== -->
   <div class="paragraph">
@@ -363,11 +344,104 @@
     <div>مصادقة المدير العام</div>
   </div>
 
-  <div style="margin-top:10px; font-size:11px;">
+  <div style="margin-top:8px; font-size:11px;">
     التاريخ: ............ / ............ / ............
   </div>
 
 </div>
+
+<script>
+/* ===== توليد صفوف الجدول ===== */
+const ROWS = 5;
+const tbody = document.getElementById('itemsBody');
+for (let i = 1; i <= ROWS; i++) {
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td>${i}</td>
+    <td><input type="text"   id="g${i}_type"  class="g-type"></td>
+    <td><input type="number" id="g${i}_qty"   class="g-qty" step="any"></td>
+    <td><input type="number" id="g${i}_value" class="g-value" step="0.01"></td>
+    <td><input type="number" id="g${i}_rate"  class="g-rate" step="0.01"></td>
+    <td><input type="number" id="g${i}_tax"   class="g-tax" step="0.01"></td>
+    <td><input type="text"   id="g${i}_date"  class="g-date"></td>
+    <td><input type="text"   id="g${i}_note"  class="g-note"></td>
+  `;
+  tbody.appendChild(tr);
+}
+
+/* ===== حساب الإجماليات تلقائياً ===== */
+function calcTotals() {
+  let total = 0;
+  document.querySelectorAll('.g-tax').forEach(inp => {
+    const v = parseFloat(inp.value);
+    if (!isNaN(v)) total += v;
+  });
+  document.getElementById('f_total').value = total.toFixed(2);
+
+  const paid = parseFloat(document.getElementById('f_paid').value) || 0;
+  const remain = total - paid;
+  document.getElementById('f_remain').value = remain.toFixed(2);
+}
+
+/* ===== حساب ضريبة الصف تلقائياً (قيمة × نسبة) ===== */
+function calcRowTax(rowIdx) {
+  const value = parseFloat(document.getElementById(`g${rowIdx}_value`).value) || 0;
+  const rate  = parseFloat(document.getElementById(`g${rowIdx}_rate`).value)  || 0;
+  if (value && rate) {
+    document.getElementById(`g${rowIdx}_tax`).value = ((value * rate) / 100).toFixed(2);
+  }
+  calcTotals();
+}
+
+/* ===== ربط الأحداث ===== */
+document.querySelectorAll('.g-value').forEach((inp, idx) => {
+  inp.addEventListener('input', () => calcRowTax(idx + 1));
+});
+document.querySelectorAll('.g-rate').forEach((inp, idx) => {
+  inp.addEventListener('input', () => calcRowTax(idx + 1));
+});
+document.querySelectorAll('.g-tax').forEach(inp => {
+  inp.addEventListener('input', calcTotals);
+});
+document.getElementById('f_paid').addEventListener('input', calcTotals);
+
+/* ===== حفظ البيانات في المتصفح ===== */
+function getAllInputs() {
+  return document.querySelectorAll('#form input, #form textarea');
+}
+
+function saveData() {
+  const data = {};
+  getAllInputs().forEach(inp => {
+    if (inp.id) data[inp.id] = inp.value;
+  });
+  localStorage.setItem('taxFormData', JSON.stringify(data));
+  alert('✅ تم حفظ البيانات في المتصفح');
+}
+
+function loadData() {
+  const raw = localStorage.getItem('taxFormData');
+  if (!raw) return;
+  try {
+    const data = JSON.parse(raw);
+    Object.keys(data).forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.value = data[id];
+    });
+    calcTotals();
+  } catch (e) {}
+}
+
+function clearForm() {
+  if (!confirm('هل أنت متأكد من مسح كل البيانات؟')) return;
+  getAllInputs().forEach(inp => inp.value = '');
+  localStorage.removeItem('taxFormData');
+  calcTotals();
+}
+
+/* ===== تشغيل عند تحميل الصفحة ===== */
+window.addEventListener('DOMContentLoaded', loadData);
+</script>
 
 </body>
 </html>
