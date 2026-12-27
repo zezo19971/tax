@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>استمارة ضريبة - نموذج للطباعة</title>
+<style>
+  @page {
+    size: A4;
+    margin: 10mm 12mm;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    font-family: "Times New Roman", "Traditional Arabic", Tahoma, Arial, sans-serif;
+    font-size: 12px;
+    color: #000;
+    background: #eee;
+    margin: 0;
+    padding: 20px;
+  }
+
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    background: #fff;
+    padding: 10mm 12mm;
+    box-shadow: 0 0 8px rgba(0,0,0,.2);
+  }
+
+  /* شريط الأزرار - يختفي عند الطباعة */
+  .toolbar {
+    text-align: center;
+    margin-bottom: 15px;
+  }
+  .toolbar button {
+    font-size: 16px;
+    padding: 8px 24px;
+    cursor: pointer;
+    background: #1a73e8;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+  }
+  .toolbar button:hover { background: #1558b0; }
+
+  /* ===== تنسيق الحقول ===== */
+  .header-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    margin-bottom: 4px;
+  }
+  .header-row div { line-height: 1.6; }
+
+  h1.title {
+    text-align: center;
+    font-size: 16px;
+    margin: 8px 0 2px;
+    font-weight: bold;
+  }
+  .subtitle {
+    text-align: center;
+    font-size: 12px;
+    margin-bottom: 10px;
+  }
+
+  .row {
+    display: flex;
+    align-items: center;
+    margin: 3px 0;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .row label { white-space: nowrap; font-size: 11.5px; }
+
+  input[type="text"],
+  input[type="number"],
+  input[type="date"] {
+    border: none;
+    border-bottom: 1px dotted #000;
+    font-family: inherit;
+    font-size: 11.5px;
+    padding: 1px 3px;
+    min-width: 60px;
+    flex: 1;
+    background: transparent;
+    outline: none;
+  }
+  input.small { flex: 0 0 60px; min-width: 60px; }
+  input.medium { flex: 0 0 120px; }
+  input.large { flex: 1; }
+
+  /* ===== الجدول ===== */
+  table.items {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0;
+    font-size: 11px;
+  }
+  table.items th,
+  table.items td {
+    border: 1px solid #000;
+    padding: 3px;
+    text-align: center;
+    height: 22px;
+  }
+  table.items th {
+    font-weight: bold;
+    background: #f0f0f0;
+  }
+  table.items td input {
+    width: 100%;
+    border: none;
+    text-align: center;
+    font-family: inherit;
+    font-size: 11px;
+    outline: none;
+  }
+
+  /* خانات متعددة الأسطر */
+  textarea {
+    width: 100%;
+    border: 1px solid #000;
+    font-family: inherit;
+    font-size: 11.5px;
+    padding: 4px;
+    resize: none;
+    min-height: 45px;
+  }
+
+  .section-title {
+    font-weight: bold;
+    font-size: 12px;
+    margin: 8px 0 3px;
+    text-decoration: underline;
+  }
+
+  .paragraph {
+    font-size: 11px;
+    line-height: 1.7;
+    text-align: justify;
+    margin: 5px 0;
+  }
+
+  .signature-row {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 14px;
+    font-size: 11px;
+  }
+  .signature-row div {
+    border-top: 1px dotted #000;
+    padding-top: 2px;
+    width: 30%;
+    text-align: center;
+  }
+
+  .notes-area {
+    border: 1px solid #000;
+    min-height: 60px;
+    padding: 4px;
+    font-size: 11px;
+    margin-top: 5px;
+  }
+
+  /* ===== الطباعة ===== */
+  @media print {
+    body { background: #fff; padding: 0; }
+    .toolbar { display: none !important; }
+    .page {
+      width: 100%;
+      min-height: auto;
+      margin: 0;
+      padding: 0;
+      box-shadow: none;
+    }
+    input, textarea {
+      background: transparent !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    table.items th { background: #e0e0e0 !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button onclick="window.print()">🖨️ طباعة الاستمارة</button>
+</div>
+
+<div class="page">
+
+  <!-- ===== الترويسة ===== -->
+  <div class="header-row">
+    <div>
+      رقم الإضبارة: ........................<br>
+      رقم الطلب: ........................<br>
+      اسم المكلف: ........................
+    </div>
+    <div style="text-align:left">
+      الجمهورية العراقية<br>
+      وزارة المالية<br>
+      الهيئة العامة للكمارك
+    </div>
+  </div>
+
+  <h1 class="title">استمارة ضريبة</h1>
+  <div class="subtitle">طلب استيفاء ضريبة</div>
+
+  <!-- ===== القسم الأول ===== -->
+  <div class="row">
+    <label>إلى / مديرية كمارك ........................</label>
+    <label>المحافظة: ........................</label>
+  </div>
+
+  <div class="row">
+    <label>اسم مقدم الطلب (المكلف):</label>
+    <input class="large" type="text">
+    <label>رقم الهاتف:</label>
+    <input class="medium" type="text">
+  </div>
+
+  <div class="row">
+    <label>عنوان المكلف:</label>
+    <input class="large" type="text">
+  </div>
+
+  <div class="row">
+    <label>نوع البضاعة / الوصف:</label>
+    <input class="large" type="text">
+    <label>الوزن / الكمية:</label>
+    <input class="small" type="text">
+  </div>
+
+  <div class="row">
+    <label>القيمة الكمركية:</label>
+    <input class="medium" type="number">
+    <label>الضريبة المستوفاة:</label>
+    <input class="medium" type="number">
+  </div>
+
+  <div class="row">
+    <label>رقم البيان / الشهادة:</label>
+    <input class="medium" type="text">
+    <label>تاريخها:</label>
+    <input class="medium" type="date">
+  </div>
+
+  <div class="row">
+    <label>رقم المعاملة:</label>
+    <input class="medium" type="text">
+    <label>تاريخها:</label>
+    <input class="medium" type="date">
+  </div>
+
+  <!-- ===== القسم الثاني ===== -->
+  <div class="section-title">بيانات البضاعة / المستندات</div>
+  <div class="paragraph">
+    أقر أنا الموقع أدناه بأن جميع البيانات الواردة في هذه الاستمارة صحيحة ودقيقة،
+    وأتحمل المسؤولية القانونية الكاملة عن أي معلومة غير صحيحة، وأوافق على
+    استيفاء الضرائب والرسوم الكمركية المقررة وفقاً للقوانين والأنظمة النافذة.
+  </div>
+
+  <!-- ===== الجدول ===== -->
+  <table class="items">
+    <thead>
+      <tr>
+        <th style="width:5%">ت</th>
+        <th style="width:22%">نوع البضاعة</th>
+        <th style="width:10%">العدد</th>
+        <th style="width:13%">القيمة</th>
+        <th style="width:12%">نسبة الضريبة</th>
+        <th style="width:13%">مبلغ الضريبة</th>
+        <th style="width:13%">تاريخ الاستيفاء</th>
+        <th style="width:12%">ملاحظات</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td><input type="text"></td>
+        <td><input type="text"></td>
+        <td><input type="text"></td>
+        <td><input type="text"></td>
+        <td><input type="text"></td>
+        <td><input type="text"></td>
+        <td><input type="text"></td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td><input type="text"></td>
+        <td><input type="text"></td>
+        <td><input type="text"></td>
+        <td><input type="text"></td>
+        <td><input type="text"></td>
+        <td><input type="text"></td>
+        <td><input type="text"></td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td><input type="text"></td>
+        <td><input type="text"></td>
+        <td><input type="text"></td>
+        <td><input type="text"></td>
+        <td><input type="text"></td>
+        <td><input type="text"></td>
+        <td><input type="text"></td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td><input type="text"></td>
+        <td><input type="text"></td>
+        <td><input type="text"></td>
+        <td><input type="text"></td>
+        <td><input type="text"></td>
+        <td><input type="text"></td>
+        <td><input type="text"></td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td><input type="text"></td>
+        <td><input type="text"></td>
+        <td><input type="text"></td>
+        <td><input type="text"></td>
+        <td><input type="text"></td>
+        <td><input type="text"></td>
+        <td><input type="text"></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="row">
+    <label>المجموع الكلي:</label>
+    <input class="medium" type="number">
+    <label>المبلغ المدفوع:</label>
+    <input class="medium" type="number">
+    <label>المتبقي:</label>
+    <input class="medium" type="number">
+  </div>
+
+  <!-- ===== الملاحظات ===== -->
+  <div class="section-title">ملاحظات</div>
+  <textarea></textarea>
+
+  <!-- ===== القسم القانوني ===== -->
+  <div class="paragraph">
+    <strong>ملاحظة:</strong> تتحمل الجهة الطالبة مسؤولية صحة البيانات الواردة في هذه الاستمارة،
+    ويتم استيفاء الضريبة وفقاً لأحكام قانون الكمارك رقم (23) لسنة 1984 المعدل والقوانين النافذة.
+  </div>
+
+  <div class="paragraph">
+    أقر أنا الموقع أدناه بصحة جميع البيانات المثبتة أعلاه، وأتحمل كامل المسؤولية القانونية
+    عن أي خطأ أو تلاعب في البيانات، وقد تم إعلامي بالعقوبات القانونية المترتبة على ذلك.
+  </div>
+
+  <!-- ===== التواقيع ===== -->
+  <div class="signature-row">
+    <div>اسم وتوقيع مقدم الطلب</div>
+    <div>تأييد قسم / شعبة الكمارك</div>
+    <div>مصادقة المدير العام</div>
+  </div>
+
+  <div style="margin-top:10px; font-size:11px;">
+    التاريخ: ............ / ............ / ............
+  </div>
+
+</div>
+
+</body>
+</html>
